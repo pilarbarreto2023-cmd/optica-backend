@@ -1,0 +1,600 @@
+{
+  "info": {
+    "_postman_id": "bfa03198-481f-4593-ab73-0309a025deee",
+    "name": "TESTOFTANMOLOGIA",
+    "description": "Pruebas CRUD - Optica San Gabriel",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "56231917",
+    "_collection_link": "https://go.postman.co/collection/56231917-bfa03198-481f-4593-ab73-0309a025deee?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "paciente",
+      "item": [
+        {
+          "name": "GET mostrar paciente (todos)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3030/paciente",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3030",
+              "path": [
+                "paciente"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET mostrar paciente (por id)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3030/paciente",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3030",
+              "path": [
+                "paciente"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST insertar paciente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Juan Perez\",\n  \"cedulaPaciente\": \"1001234567\",\n  \"telefono\": \"3001234567\",\n  \"correo\": \"juan.perez@correo.com\",\n  \"direccion\": \"Calle 10 #5-20\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3030/paciente",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3030",
+              "path": [
+                "paciente"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PATCH modificar paciente",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 1,\n  \"nombre\": \"Juan Perez Actualizado\",\n  \"cedulaPaciente\": \"1001234567\",\n  \"telefono\": \"3007654321\",\n  \"correo\": \"juan.perez@correo.com\",\n  \"direccion\": \"Calle 20 #10-30\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3030/paciente",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3030",
+              "path": [
+                "paciente"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE eliminar paciente",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3030/paciente",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3030",
+              "path": [
+                "paciente"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "medico",
+      "item": [
+        {
+          "name": "GET mostrar medico (todos)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3030/medico",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3030",
+              "path": [
+                "medico"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET mostrar medico (por id)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3030/medico",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3030",
+              "path": [
+                "medico"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST insertar medico",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Dra. Laura Gomez\",\n  \"especialidad\": \"Oftalmologia General\",\n  \"telefono\": \"3009876543\",\n  \"correo\": \"laura.gomez@correo.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3030/medico",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3030",
+              "path": [
+                "medico"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PATCH modificar medico",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 1,\n  \"nombre\": \"Dra. Laura Gomez Actualizada\",\n  \"especialidad\": \"Retina\",\n  \"telefono\": \"3001112233\",\n  \"correo\": \"laura.gomez@correo.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3030/medico",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3030",
+              "path": [
+                "medico"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE eliminar medico",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3030/medico",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3030",
+              "path": [
+                "medico"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "administrador",
+      "item": [
+        {
+          "name": "GET mostrar administrador (todos)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3030/administrador",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3030",
+              "path": [
+                "administrador"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET mostrar administrador (por id)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3030/administrador",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3030",
+              "path": [
+                "administrador"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST insertar administrador",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Carlos Ruiz\",\n  \"cedulaAdmin\": \"1102233445\",\n  \"telefono\": \"3004445566\",\n  \"correo\": \"carlos.ruiz@correo.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3030/administrador",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3030",
+              "path": [
+                "administrador"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PATCH modificar administrador",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 1,\n  \"nombre\": \"Carlos Ruiz Actualizado\",\n  \"cedulaAdmin\": \"1102233445\",\n  \"telefono\": \"3009998877\",\n  \"correo\": \"carlos.ruiz@correo.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3030/administrador",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3030",
+              "path": [
+                "administrador"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE eliminar administrador",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3030/administrador",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3030",
+              "path": [
+                "administrador"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "cita",
+      "item": [
+        {
+          "name": "GET mostrar cita (todos)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3030/cita",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3030",
+              "path": [
+                "cita"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET mostrar cita (por id)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3030/cita",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3030",
+              "path": [
+                "cita"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST insertar cita",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fecha\": \"2026-07-05\",\n  \"hora\": \"10:30:00\",\n  \"estado\": \"Pendiente\",\n  \"idPaciente\": 1,\n  \"idProfesional\": 1,\n  \"observaciones\": \"Control anual\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3030/cita",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3030",
+              "path": [
+                "cita"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PATCH modificar cita",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 1,\n  \"fecha\": \"2026-07-06\",\n  \"hora\": \"11:00:00\",\n  \"estado\": \"Confirmada\",\n  \"idPaciente\": 1,\n  \"idProfesional\": 1,\n  \"observaciones\": \"Reprogramada\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3030/cita",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3030",
+              "path": [
+                "cita"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE eliminar cita",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3030/cita",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3030",
+              "path": [
+                "cita"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
