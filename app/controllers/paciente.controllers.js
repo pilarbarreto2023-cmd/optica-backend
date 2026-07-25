@@ -1,14 +1,23 @@
+import bcrypt from "bcrypt";
 import { pool } from "../config/db/database.js";
+
+const SALT_ROUNDS = 10;
 
 export const insertarPaciente = async (req, res) => {
     console.log("ENTRO AL POST PACIENTE");
 
     try {
-        const { nombre, cedulaPaciente, telefono, correo, direccion } = req.body;
+        const { nombre, cedulaPaciente, telefono, correo, direccion, contrasena } = req.body;
+
+        if (!contrasena) {
+            return res.status(400).json({ error: "La contraseña es obligatoria" });
+        }
+
+        const hash = await bcrypt.hash(contrasena, SALT_ROUNDS);
 
         const [result] = await pool.query(
-            "INSERT INTO paciente (nombre, cedulaPaciente, telefono, correo, direccion) VALUES (?, ?, ?, ?, ?)",
-            [nombre, cedulaPaciente, telefono, correo, direccion]
+            "INSERT INTO paciente (nombre, cedulaPaciente, telefono, correo, direccion, contrasena) VALUES (?, ?, ?, ?, ?, ?)",
+            [nombre, cedulaPaciente, telefono, correo, direccion, hash]
         );
 
         res.json({
@@ -19,6 +28,47 @@ export const insertarPaciente = async (req, res) => {
             telefono,
             correo,
             direccion
+        });
+
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({
+            error: error.message
+        });
+    }
+};
+
+export const loginPaciente = async (req, res) => {
+    console.log("ENTRO AL POST LOGIN PACIENTE");
+
+    try {
+        const { correo, contrasena } = req.body || {};
+
+        if (!correo || !contrasena) {
+            return res.status(400).json({ error: "Correo y contraseña son obligatorios" });
+        }
+
+        const [rows] = await pool.query(
+            "SELECT * FROM paciente WHERE correo = ?",
+            [correo]
+        );
+
+        if (rows.length === 0) {
+            return res.status(401).json({ error: "Credenciales inválidas" });
+        }
+
+        const paciente = rows[0];
+        const coincide = await bcrypt.compare(contrasena, paciente.contrasena);
+
+        if (!coincide) {
+            return res.status(401).json({ error: "Credenciales inválidas" });
+        }
+
+        const { contrasena: _omit, ...pacienteSinPassword } = paciente;
+
+        res.json({
+            mensaje: "Inicio de sesión exitoso",
+            paciente: pacienteSinPassword
         });
 
     } catch (error) {
